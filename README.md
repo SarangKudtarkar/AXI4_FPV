@@ -1,4 +1,4 @@
-# AXI4 (INCR) JasperGold FPV training repo
+# AXI4 (INCR) JasperGold FPV repo
 
 One slave (`rtl/axi4_slave.sv`), one forward-progress counter, spurious-counterexample demos
 and data integrity on the write AND read interface, one injected bug, coverage/vacuity checks.
@@ -7,7 +7,9 @@ and data integrity on the write AND read interface, one injected bug, coverage/v
 INCR bursts only, 4-byte beats, aligned, no 4KB crossing, single outstanding burst per direction,
 IDs echoed on BID/RID. No FIXED/WRAP, narrow transfers, exclusives, QoS/REGION/CACHE/LOCK.
 Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 256 beats.
-Nothing in this repo is a proof result. A claim exists only after `make formal ...` ran JasperGold.
+
+![Lint](output/coverage.png)
+
 
 ## Layout
 | path | content |
@@ -28,8 +30,9 @@ Nothing in this repo is a proof result. A claim exists only after `make formal .
     make spurious        write and read abstraction demos (9 runs)
     make bug             BUG=1 injected, expected to fail
     make coverage        cover points, vacuity demo, check_cov
-    ![Coverage](output/coverage.png)
     make complexity      before/after table: runtime, flops, verdicts (build/results/complexity.md)
+
+![Coverage](output/lint_and_sanity_check.png)
 
 ## The counter and forward progress
 `fp_counter` keeps free-running accepted/done counters (mod 16) per direction plus a wait counter.
