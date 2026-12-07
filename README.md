@@ -8,9 +8,6 @@ INCR bursts only, 4-byte beats, aligned, no 4KB crossing, single outstanding bur
 IDs echoed on BID/RID. No FIXED/WRAP, narrow transfers, exclusives, QoS/REGION/CACHE/LOCK.
 Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 256 beats.
 
-![Lint](output/coverage.png)
-
-
 ## Layout
 | path | content |
 |---|---|
@@ -23,7 +20,7 @@ Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 
 | `fpv/coverage.sv` | cover points + vacuity demo |
 | `tcl/` | JasperGold scripts, `scripts/` runners, `sim/` random simulation |
 
-![Coverage](output/lint_and_sanity_check.png)
+![Lint](output/lint_and_sanity_check.png)
 
 ## Commands
     make lint            SIM=auto|xrun|verilator      syntax check only
@@ -34,7 +31,7 @@ Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 
     make coverage        cover points, vacuity demo, check_cov
     make complexity      before/after table: runtime, flops, verdicts (build/results/complexity.md)
 
-![Coverage](output/get_design_info.png)
+![Design info](output/get_design_info.png)
 
 ## The counter and forward progress
 `fp_counter` keeps free-running accepted/done counters (mod 16) per direction plus a wait counter.
@@ -63,7 +60,7 @@ any WSTRB), so write-data integrity is proven through the read path.
 Write burst address does not increment. Expected failing assertions:
 `a_sym_rdata` and `a_di_bresp`. `make sim-sanity` shows the same bug firing in random simulation.
 
-![Coverage](output/counter_example.png)
+![Counterexample](output/counter_example.png)
 
 ## Complexity reduction (before / after)
 `make complexity` proves the SAME set (every protocol and forward-progress assertion) on four designs
@@ -78,3 +75,5 @@ version dependent and print `n/a` / a warning if the tool rejects them.
 `c_*` points must all be covered. `COV_NAIVE` + `VACUITY_DEMO`: a naive property is "proven" only
 because an over-constraint forbids AW; its cover `c_aw_hs` is unreachable. Without the assumption the
 property fails. `check_cov` (version/licence dependent) measures stimuli/COI/proof coverage.
+
+![Coverage](output/coverage.png)
