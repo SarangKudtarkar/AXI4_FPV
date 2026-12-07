@@ -28,8 +28,9 @@ Nothing in this repo is a proof result. A claim exists only after `make formal .
     make spurious        write and read abstraction demos (9 runs)
     make bug             BUG=1 injected, expected to fail
     make coverage        cover points, vacuity demo, check_cov
-    ![Coverage](output/coverage.png)
     make complexity      before/after table: runtime, flops, verdicts (build/results/complexity.md)
+
+![Coverage](output/coverage.png)
 
 ## The counter and forward progress
 `fp_counter` keeps free-running accepted/done counters (mod 16) per direction plus a wait counter.
