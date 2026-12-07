@@ -1,4 +1,4 @@
-# axi4_fpv_min - minimal AXI4 (INCR) JasperGold FPV training repo
+# AXI4 (INCR) JasperGold FPV training repo
 
 One slave (`rtl/axi4_slave.sv`), one forward-progress counter, spurious-counterexample demos
 and data integrity on the write AND read interface, one injected bug, coverage/vacuity checks.
@@ -28,6 +28,7 @@ Nothing in this repo is a proof result. A claim exists only after `make formal .
     make spurious        write and read abstraction demos (9 runs)
     make bug             BUG=1 injected, expected to fail
     make coverage        cover points, vacuity demo, check_cov
+    ![Coverage](output/coverage.png)
     make complexity      before/after table: runtime, flops, verdicts (build/results/complexity.md)
 
 ## The counter and forward progress
