@@ -34,7 +34,7 @@ Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 
     make coverage        cover points, vacuity demo, check_cov
     make complexity      before/after table: runtime, flops, verdicts (build/results/complexity.md)
 
-![Coverage](output/lint_and_sanity_check.png)
+![Coverage](output/get_design_info.png)
 
 ## The counter and forward progress
 `fp_counter` keeps free-running accepted/done counters (mod 16) per direction plus a wait counter.
@@ -57,9 +57,13 @@ Read interface: RID echoes ARID; RRESP per beat; RDATA zero on error; for a symb
 `sym_addr` an independent reference model predicts RDATA from master-side writes (any burst beat,
 any WSTRB), so write-data integrity is proven through the read path.
 
+
+
 ## Injected bug (BUG=1)
-Write burst address does not increment. Expected (not yet run by you) failing assertions:
+Write burst address does not increment. Expected failing assertions:
 `a_sym_rdata` and `a_di_bresp`. `make sim-sanity` shows the same bug firing in random simulation.
+
+![Coverage](output/counter_example.png)
 
 ## Complexity reduction (before / after)
 `make complexity` proves the SAME set (every protocol and forward-progress assertion) on four designs
