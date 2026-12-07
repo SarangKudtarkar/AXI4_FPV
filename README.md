@@ -23,6 +23,8 @@ Proofs use `AxLEN <= FPV_MAX_LEN` (default 7): an UNDER-approximation of AXI4's 
 | `fpv/coverage.sv` | cover points + vacuity demo |
 | `tcl/` | JasperGold scripts, `scripts/` runners, `sim/` random simulation |
 
+![Coverage](output/lint_and_sanity_check.png)
+
 ## Commands
     make lint            SIM=auto|xrun|verilator      syntax check only
     make sim-sanity      SIM=auto|xrun|verilator      random simulation, NOT formal
